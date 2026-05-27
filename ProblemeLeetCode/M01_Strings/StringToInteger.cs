@@ -27,7 +27,43 @@ public class StringToInteger
     // ===================================================================
     public static int Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        s = s.Trim();
+        int rez, dim = 0, semn = 1;
+        if (s[dim] == '-')
+        {
+            semn = -1;
+        }
+
+        while (s[dim] == '0' && dim < s.Length)
+        {
+            dim++;
+        }
+        rez = 0;
+        if (!char.IsDigit(s[dim]))
+        {
+            return rez;
+        }
+
+        int start = dim;
+        while (char.IsDigit(s[dim]) && dim < s.Length - 1)
+        {
+            dim++;
+        }
+        for (int i = start; i <= dim; i++)
+        {
+            if (!char.IsDigit(s[i]))
+            {
+                return rez * semn;
+                 
+            }
+            rez = rez * 10 + (s[i] - '0');
+        }
+
+        if(rez > Int32.MaxValue)
+        {
+            return Int32.MaxValue * semn;
+        }
+
+        return rez * semn;
     }
 }

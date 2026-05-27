@@ -21,7 +21,39 @@ public class FirstUniqueCharacter
     // ===================================================================
     public static int Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        //0-nu e gasit
+        //1-unic
+        //2-se repeta
+
+        char[] chars = new char[s.Length];
+        int[] count = new int[s.Length];
+        int ind = 0;
+
+        for (int i = 0; i < s.Length; i++) {
+            bool ok = false;
+
+            for (int j = 0; j < ind; j++) {
+                if (chars[j] == s[i]) {
+                    count[j]++;
+                    ok = true;
+                }
+            }
+
+            if (!ok)
+            {
+                count[ind] = 1;
+                chars[ind++] = s[i];
+            }
+        }
+
+        for(int i = 0; i < count.Length; i++)
+        {
+            if(count[i] == 1)
+            {
+                return i;
+            }
+        }
+
+        return -1;
     }
 }

@@ -21,7 +21,27 @@ public class LongestCommonPrefix
     // ===================================================================
     public static string Solve(string[] strs)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        string prefix = "";
+
+        if(strs.Length == 1)
+        {
+            prefix = strs[0];
+            return prefix;
+        }
+
+        for (int i = 0; i < strs.Length; i++)
+        {
+            for (int j = 1; j < strs.Length; j++)
+            {
+                if (strs[0][i] != strs[j][i])
+                {
+                    return prefix;
+                }
+            }
+            
+            prefix += strs[0][i];
+        }
+
+        return prefix;
     }
 }

@@ -20,7 +20,29 @@ public class ValidAnagram
     // ===================================================================
     public static bool Solve(string s, string t)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        if(s.Length != t.Length) return false;
+
+        int[] chars = new int[26];
+
+        for(int i = 0; i < 26; i++)
+        {
+            chars[i] = 0;
+        }
+
+        for(int i = 0; i < s.Length; i++)
+        {
+            chars[s[i] - 'a']++;
+        }
+
+        for (int i = 0; i < t.Length; i++) {
+            chars[s[i] - 'a']--;
+        }
+
+        for(int i = 0; i < 26; i++)
+        {
+            if (chars[i] != 0) return false;
+        }
+
+        return true;
     }
 }

@@ -19,7 +19,19 @@ public class IsSubsequence
     // ===================================================================
     public static bool Solve(string s, string t)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        int indS = 0;
+
+        for (int indT = 0; indT < t.Length; indT++) {
+            if (indS >= s.Length - 1)
+            {
+                return true;
+            }
+            if (t[indT] == s[indS])
+            {
+                indS++;
+            }
+        }
+
+        return false;
     }
 }

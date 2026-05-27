@@ -21,7 +21,39 @@ public class ValidPalindrome
     // ===================================================================
     public static bool Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        s = s.ToLower().Trim();
+
+        if (s == null)
+        {
+            return true;
+        }
+
+        int left = 0, right = s.Length - 1;
+
+        while (left <= right)
+        {
+            char currFirst = s[left];
+            char currLast = s[right];
+
+            if (!char.IsLetterOrDigit(currFirst))
+            {
+                left++;
+            }
+            else if (!char.IsLetterOrDigit(currLast))
+            {
+                right--;
+            }
+            else if (currFirst.CompareTo(currLast) != 0)
+            {
+                return false;
+            }
+            else
+            {
+                left++;
+                right--;
+            }
+        }
+
+        return true;
     }
 }

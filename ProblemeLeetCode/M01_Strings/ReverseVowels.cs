@@ -22,7 +22,42 @@ public class ReverseVowels
     // ===================================================================
     public static string Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        char[] str = s.ToCharArray();
+        bool oki = false, okj = false;
+        for (int i = 0, j = str.Length - 1; i <= j;)
+        {
+            if (!oki && str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u'
+                || str[i] == 'A' || str[i] == 'E' || str[i] == 'I' || str[i] == 'O' || str[i] == 'U')
+            {
+                oki = true;
+            }
+            if (!okj && str[j] == 'a' || str[j] == 'e' || str[j] == 'i' || str[j] == 'o' || str[j] == 'u'
+                || str[j] == 'A' || str[j] == 'E' || str[j] == 'I' || str[j] == 'O' || str[j] == 'U')
+            {
+                okj = true;
+            }
+
+            if (oki && okj) {
+                char c = str[i];
+                str[i] = str[j];
+                str[j] = c;
+
+                oki = false;
+                okj = false;
+                i++;
+                j--;
+            }
+
+            if (!oki) i++;
+            if (!okj) j--;
+        }
+        
+        string result = string.Empty;
+
+        for(int i =  0; i < str.Length; i++)
+        {
+            result += str[i];
+        }
+        return result;
     }
 }

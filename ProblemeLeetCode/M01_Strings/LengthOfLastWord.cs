@@ -19,7 +19,12 @@ public class LengthOfLastWord
     // ===================================================================
     public static int Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        s = s.Trim();
+        int i = s.Length - 1;
+        while(i >= 0 && s[i] != ' ') {
+            i--;
+        }
+
+        return s.Length - i - 1;
     }
 }

@@ -18,7 +18,10 @@ public class ReverseString
     // ===================================================================
     public static void Solve(char[] s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        for (int i = 0, j = s.Length - 1; i <= j; i++, j--) {
+            char c = s[i];
+            s[i] = s[j];
+            s[j] = c;
+        }
     }
 }

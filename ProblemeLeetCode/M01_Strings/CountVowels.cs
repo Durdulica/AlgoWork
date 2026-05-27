@@ -18,7 +18,16 @@ public class CountVowels
     // ===================================================================
     public static int Solve(string s)
     {
-        // TODO: implementeaza
-        throw new NotImplementedException();
+        int cnt = 0;
+        s = s.ToLower();
+        foreach (char ch in s)
+        {
+            if(ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u')
+            {
+                cnt++;
+            }
+        }
+
+        return cnt;
     }
 }
